@@ -1,163 +1,247 @@
 {
     "schema_version": 2,
     "name": "Registry officiel Kintai",
-    "updated_at": "2026-10-23T07:54:23Z",
+    "updated_at": "2026-12-04T17:58:32Z",
     "bundles": [
         {
             "slug": "daily-report",
             "name": "Rapports journaliers",
             "description": "Rapports d'activité quotidienne, workflow brouillon → soumis → validé.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/daily-report",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-daily-report",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "d4f9fb7f1d07fadf641e86a4bbcb1ec967211188"
+            }
         },
         {
             "slug": "team-directory",
             "name": "Annuaire des collègues",
             "description": "Profil enrichi (photo, bio, compétences, langues parlées, loisirs) et annuaire des collègues par store.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/team-directory",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-team-directory",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "e0e9aaa7e61cd27c6d74c8eb3b429ea4b35f79c4"
+            }
         },
         {
-            "slug": "hiring-report",
-            "name": "Rapport d'embauche",
-            "description": "Consultation et édition des rapports d'embauche par magasin, générés automatiquement à la création d'un employé tant que le bundle est actif.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/hiring-report",
+            "slug": "rapports-rh",
+            "name": "Rapports RH",
+            "description": "Rapports d'embauche et de démission par magasin (remplace hiring-report et resignation-report).",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-rapports-rh",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "17168d2a31e38aa721b762eb047c0ecf0f57085f"
+            }
         },
         {
             "slug": "messaging",
             "name": "Messagerie",
             "description": "Messagerie interne entre membres des magasins.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/messaging",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-messaging",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
-        },
-        {
-            "slug": "resignation-report",
-            "name": "Rapport de démission",
-            "description": "Rapports de démission par employé, avec réactivation du compte.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/resignation-report",
-            "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
-            },
-            "commits": {}
+            "commits": {
+                "0.1.0": "8c7a06b0cee9d10a7b7aa3f6d5cc4996926d4ba2"
+            }
         },
         {
             "slug": "shift-claim",
             "name": "Bourse aux shifts",
             "description": "Publication de shifts ouverts, candidatures des employés, approbation par un manager.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/shift-claim",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-shift-claim",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "cf56ab4611288e059fc06e83bb73f0a3a4c0fd47"
+            }
         },
         {
             "slug": "shift-swap",
             "name": "Échanges de shifts",
             "description": "Demandes d'échange de shifts entre employés : proposition, acceptation, application par un manager.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/shift-swap",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-shift-swap",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "ab2ae2ce296cbf9799195bce106f0f67b802a5d8"
+            }
         },
         {
             "slug": "store-photos",
             "name": "Photos de magasin",
             "description": "Envoi et suivi de photos hebdomadaires de l'espace de vente.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/store-photos",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-store-photos",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "a0bf117d30d2e4592def157c8dd933920a45252b"
+            }
         },
         {
             "slug": "timeclock",
             "name": "Pointage",
             "description": "Pointer/dépointer côté employé, historique et gestion admin des entrées de pointage.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/timeclock",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-timeclock",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "a4d2cba3afa7ee25f6dba130ca7adda63d96dea8"
+            }
         },
         {
             "slug": "timeoff",
             "name": "Congés",
             "description": "Demandes d'absence des employés : soumission, approbation, suivi.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/timeoff",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-timeoff",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "1.0.0"
+                ],
+                "beta": [
+                    "1.0.0"
+                ],
+                "alpha": [
+                    "1.0.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "1.0.0": "06228b7e32470a724c4e7aee093f2a45a0e538e2"
+            }
         },
         {
             "slug": "notebook",
             "name": "Carnet de notes",
             "description": "Carnet de notes d'équipe — messages visibles sur les dashboards admin et employé, épinglage, expiration automatique.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/notebook",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-notebook",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "d6170a554ad3a1f4da029ef987ea1510b7565913"
+            }
         },
         {
             "slug": "salary-report",
             "name": "Rapport de salaire",
             "description": "Rapports de salaire mensuels par magasin ou par employé, pré-remplis depuis les rapports journaliers et les shifts.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/salary-report",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-salary-report",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "7c58a2a5b4f5f370e076b00f874f201ad3aeec89"
+            }
         },
         {
             "slug": "planning-check",
             "name": "Validation du planning de demain",
             "description": "Avant midi, le manager confirme que les shifts du lendemain sont corrects ; validation, PDF au patron, escalade en cas de retard.",
-            "repository_url": "https://github.com/AudricSan/kintai-laravel/tree/main/bundles/planning-check",
+            "repository_url": "https://github.com/AudricSan/kintai-bundle-planning-check",
             "versions": {
-                "release": [],
-                "beta": [],
-                "alpha": []
+                "release": [
+                    "0.1.0"
+                ],
+                "beta": [
+                    "0.1.0"
+                ],
+                "alpha": [
+                    "0.1.0"
+                ]
             },
-            "commits": {}
+            "commits": {
+                "0.1.0": "b0c931058f0eef54eaf2b2e5998ff42ccef35451"
+            }
         }
     ]
 }
