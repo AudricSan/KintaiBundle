@@ -21,7 +21,10 @@
             },
             "commits": {
                 "0.1.0": "d4f9fb7f1d07fadf641e86a4bbcb1ec967211188"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-daily-report/releases/download/v0.1.0/daily-report-0.1.0.zip",
+            "sha256": "3326862d78d19a4a940cb12f94ec4e9b97a4253a59ce9363a5d7c44eeb3e43cc"
         },
         {
             "slug": "team-directory",
@@ -41,7 +44,10 @@
             },
             "commits": {
                 "0.1.0": "e0e9aaa7e61cd27c6d74c8eb3b429ea4b35f79c4"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-team-directory/releases/download/v0.1.0/team-directory-0.1.0.zip",
+            "sha256": "0fe3e18904cc03217cc02ec6209ea41d1d9b8e2f7899dd799af06bd3c8cb2496"
         },
         {
             "slug": "rapports-rh",
@@ -61,7 +67,10 @@
             },
             "commits": {
                 "0.1.0": "17168d2a31e38aa721b762eb047c0ecf0f57085f"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-rapports-rh/releases/download/v0.1.0/rapports-rh-0.1.0.zip",
+            "sha256": "028ae3d3127123dbbe93c899c06761d3a1bc31fd100cac80ca2bc37ba9cd1eb0"
         },
         {
             "slug": "messaging",
@@ -81,7 +90,10 @@
             },
             "commits": {
                 "0.1.0": "8c7a06b0cee9d10a7b7aa3f6d5cc4996926d4ba2"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-messaging/releases/download/v0.1.0/messaging-0.1.0.zip",
+            "sha256": "52d3d6926cde3e1c8ed6335a89c900674045cf0b56ea40caa9b74f3046e7c946"
         },
         {
             "slug": "shift-claim",
@@ -101,7 +113,10 @@
             },
             "commits": {
                 "0.1.0": "cf56ab4611288e059fc06e83bb73f0a3a4c0fd47"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-shift-claim/releases/download/v0.1.0/shift-claim-0.1.0.zip",
+            "sha256": "3be3404a9fbfd280501c90532cb7cc8f36cf27df16a3373357cf1ba2329dd086"
         },
         {
             "slug": "shift-swap",
@@ -121,7 +136,10 @@
             },
             "commits": {
                 "0.1.0": "ab2ae2ce296cbf9799195bce106f0f67b802a5d8"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-shift-swap/releases/download/v0.1.0/shift-swap-0.1.0.zip",
+            "sha256": "b92cf8e19560a692c62909ef1cacfba92b988ece14ab6050949f64a849a01a13"
         },
         {
             "slug": "store-photos",
@@ -141,7 +159,10 @@
             },
             "commits": {
                 "0.1.0": "a0bf117d30d2e4592def157c8dd933920a45252b"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-store-photos/releases/download/v0.1.0/store-photos-0.1.0.zip",
+            "sha256": "4d793a2b977efe506d8027fcb0b16de518769c5b9601f68959a6339f139b7199"
         },
         {
             "slug": "timeclock",
@@ -161,7 +182,10 @@
             },
             "commits": {
                 "0.1.0": "a4d2cba3afa7ee25f6dba130ca7adda63d96dea8"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-timeclock/releases/download/v0.1.0/timeclock-0.1.0.zip",
+            "sha256": "34869bd0be2762453dd958707af1bc9dc9f8360af7e7f489b95e96180da794e9"
         },
         {
             "slug": "timeoff",
@@ -181,7 +205,10 @@
             },
             "commits": {
                 "1.0.0": "06228b7e32470a724c4e7aee093f2a45a0e538e2"
-            }
+            },
+            "version": "1.0.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-timeoff/releases/download/v1.0.0/timeoff-1.0.0.zip",
+            "sha256": "478358152caf3606ed5b9e0c67fd83e747684cf5065a08012f22c5cd582974fd"
         },
         {
             "slug": "notebook",
@@ -201,7 +228,10 @@
             },
             "commits": {
                 "0.1.0": "d6170a554ad3a1f4da029ef987ea1510b7565913"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-notebook/releases/download/v0.1.0/notebook-0.1.0.zip",
+            "sha256": "84c33ea3970a4496297849b50ebdec50eb3aabb0e4f09b9a11138f7d0be18e88"
         },
         {
             "slug": "salary-report",
@@ -221,7 +251,10 @@
             },
             "commits": {
                 "0.1.0": "7c58a2a5b4f5f370e076b00f874f201ad3aeec89"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-salary-report/releases/download/v0.1.0/salary-report-0.1.0.zip",
+            "sha256": "fd0b4d205d7322ef204880a726e59eed336685b946876e3b811c49cd8c777bcf"
         },
         {
             "slug": "planning-check",
@@ -241,7 +274,10 @@
             },
             "commits": {
                 "0.1.0": "b0c931058f0eef54eaf2b2e5998ff42ccef35451"
-            }
+            },
+            "version": "0.1.0",
+            "archive": "https://github.com/AudricSan/kintai-bundle-planning-check/releases/download/v0.1.0/planning-check-0.1.0.zip",
+            "sha256": "10d2e25e60b5467aecbff92f79e16b8043a531cae890d66687fe81326c1f60ea"
         }
     ]
 }
