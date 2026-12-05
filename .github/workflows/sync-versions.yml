@@ -45,5 +45,10 @@ jobs:
             ces versions. Une empreinte déjà épinglée n'est jamais modifiée par cette
             automatisation.
 
+            Les champs `version`, `archive` et `sha256` (zip installable par le
+            gestionnaire de bundles) suivent la dernière release du canal `release` ;
+            le `sha256` est celui du zip joint à la Release, vérifier qu'il correspond
+            bien à la version annoncée.
+
             Généré par le workflow `sync-versions`.
           labels: automated
