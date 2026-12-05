@@ -4,7 +4,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { pinCommits, sortedCommits, fetchTagCommits } = require("./sync-versions.js");
+const { pinCommits, sortedCommits, fetchTagCommits, archiveOf, pinArchive } = require("./sync-versions.js");
 
 const SHA_A = "a".repeat(40);
 const SHA_B = "b".repeat(40);
@@ -176,3 +176,66 @@ test("fetchTagCommits : le monorepo ne retient que les tags de son bundle", () =
     ],
     async () => assert.deepEqual(await fetchTagCommits({ ...repo, prefix: "timeoff-" }), { "timeoff-v3.0.0": SHA_A })
   ));
+
+// --- Archive installable (version, archive, sha256) ---
+
+const H1 = "1".repeat(64);
+const H2 = "2".repeat(64);
+const withZip = (tag, slug, hash, extra = {}) => ({
+  ...release(tag),
+  assets: [
+    {
+      name: `${slug}-${tag.replace(/^v/, "")}.zip`,
+      digest: `sha256:${hash}`,
+      browser_download_url: `https://github.com/o/r/releases/download/${tag}/${slug}-${tag.replace(/^v/, "")}.zip`,
+    },
+  ],
+  ...extra,
+});
+
+test("archiveOf : prend le zip de la version la plus récente du canal release", () => {
+  const out = archiveOf("demo", [withZip("v1.0.0", "demo", H1), withZip("v1.1.0", "demo", H2)]);
+
+  assert.equal(out.version, "1.1.0");
+  assert.equal(out.sha256, H2);
+  assert.match(out.archive, /^https:\/\/.*\/v1\.1\.0\/demo-1\.1\.0\.zip$/);
+});
+
+test("archiveOf : ignore une prerelease (hors canal release)", () => {
+  const out = archiveOf("demo", [withZip("v1.0.0", "demo", H1), withZip("v1.1.0", "demo", H2, { prerelease: true })]);
+
+  assert.equal(out.version, "1.0.0");
+});
+
+test("archiveOf : null sans zip nommé {slug}-{version}.zip ou sans empreinte exploitable", () => {
+  assert.equal(archiveOf("demo", [{ ...release("v1.0.0"), assets: [] }]), null);
+  assert.equal(archiveOf("demo", [{ ...release("v1.0.0"), assets: [{ name: "autre.zip", digest: `sha256:${H1}`, browser_download_url: "https://x/y" }] }]), null);
+  const sansDigest = withZip("v1.0.0", "demo", H1);
+  sansDigest.assets[0].digest = null;
+  assert.equal(archiveOf("demo", [sansDigest]), null);
+  assert.equal(archiveOf("demo", []), null);
+});
+
+test("pinArchive : nouvelle version -> nouvelle empreinte, sans conflit", () => {
+  const wanted = { version: "1.1.0", archive: "https://x/1.1.0.zip", sha256: H2 };
+  const out = pinArchive({ version: "1.0.0", archive: "https://x/1.0.0.zip", sha256: H1 }, wanted);
+
+  assert.deepEqual(out.entry, wanted);
+  assert.equal(out.conflict, null);
+});
+
+test("pinArchive : ZIP REMPLACÉ pour la même version -> conflit, empreinte existante intacte", () => {
+  const bundle = { version: "1.0.0", archive: "https://x/1.0.0.zip", sha256: H1 };
+  const out = pinArchive(bundle, { version: "1.0.0", archive: "https://x/1.0.0.zip", sha256: H2 });
+
+  assert.deepEqual(out.conflict, { version: "1.0.0", pinned: H1, actual: H2 });
+  assert.equal(out.entry.sha256, H1);
+});
+
+test("pinArchive : entrée sans archive (registre d'avant) -> archive posée ; rien à publier -> inchangé", () => {
+  const wanted = { version: "1.0.0", archive: "https://x/1.0.0.zip", sha256: H1 };
+  assert.deepEqual(pinArchive({}, wanted).entry, wanted);
+
+  const bundle = { version: "1.0.0", archive: "https://x/1.0.0.zip", sha256: H1 };
+  assert.deepEqual(pinArchive(bundle, null).entry, bundle);
+});

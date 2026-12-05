@@ -16,6 +16,12 @@
 // Kintai compare le ZIP qu'il télécharge à ce commit avant de l'installer. Le registry devient ainsi le
 // point de confiance (ses changements passent par une PR relue), et non plus « ce vers quoi pointe un tag
 // au moment de l'installation » — un tag déplacé vers un commit piégé serait refusé.
+//
+// Archive installable (champs `version`, `archive`, `sha256` de chaque bundle, lus par le gestionnaire
+// kintai/bundle-manager) : `version` est la plus récente du canal release, `archive` l'URL du zip
+// `{slug}-{version}.zip` joint à cette Release, `sha256` son empreinte (champ `digest` de l'API GitHub).
+// Même règle que pour les commits : l'empreinte d'une version est posée une fois ; si l'asset change
+// ensuite pour la même version, le script échoue au lieu de la remplacer.
 // Règle essentielle : une empreinte est posée UNE fois puis n'est JAMAIS modifiée automatiquement. Si un
 // tag déjà épinglé pointe désormais vers un autre commit, le script échoue bruyamment (job en erreur,
 // aucune PR) au lieu de « corriger » l'empreinte, ce qui annulerait toute la protection.
@@ -173,6 +179,39 @@ function pinCommits(releases, tagCommits, existing, prefix = "") {
   return { commits, conflicts, unpinnable, releases: listable };
 }
 
+const SHA256_DIGEST_RE = /^sha256:([0-9a-f]{64})$/;
+
+/**
+ * Archive à publier pour un bundle : la version la plus récente du canal release et son zip joint.
+ * @returns {{version: string, archive: string, sha256: string}|null} null si rien n'est publiable
+ *   (aucune release du canal, zip absent, empreinte indisponible) : l'entrée existante est alors gardée.
+ */
+function archiveOf(slug, releases, prefix = "") {
+  const [latest] = versionsByChannel(releases, prefix).release;
+  if (!latest) return null;
+  const release = releases.find((r) => versionOf(r.tag_name, prefix) === latest);
+  const asset = (release.assets || []).find((a) => a.name === `${slug}-${latest}.zip`);
+  const digest = asset && SHA256_DIGEST_RE.exec(String(asset.digest || "").toLowerCase());
+  if (!asset || !digest || !String(asset.browser_download_url || "").startsWith("https://")) return null;
+  return { version: latest, archive: asset.browser_download_url, sha256: digest[1] };
+}
+
+/**
+ * Applique `archiveOf` à une entrée du registre sans jamais remplacer l'empreinte d'une version déjà publiée.
+ * @returns {{entry: {version?: string, archive?: string, sha256?: string}, conflict: object|null}}
+ */
+function pinArchive(bundle, wanted) {
+  const current = { version: bundle.version, archive: bundle.archive, sha256: bundle.sha256 };
+  if (!wanted) return { entry: current, conflict: null };
+  if (bundle.version === wanted.version && bundle.sha256 && bundle.sha256 !== wanted.sha256) {
+    return {
+      entry: current,
+      conflict: { version: wanted.version, pinned: bundle.sha256, actual: wanted.sha256 },
+    };
+  }
+  return { entry: wanted, conflict: null };
+}
+
 async function fetchReleases({ owner, repo, prefix = "" }) {
   const headers = githubHeaders();
 
@@ -235,6 +274,7 @@ async function main() {
   const registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
   let changed = false;
   const conflicts = [];
+  const archiveConflicts = [];
 
   for (const bundle of registry.bundles) {
     const repoInfo = parseRepo(bundle.repository_url);
@@ -274,12 +314,28 @@ async function main() {
     const versions = versionsByChannel(pinned.releases, repoInfo.prefix);
     const commits = sortedCommits(pinned.commits);
 
-    const before = JSON.stringify([bundle.versions, bundle.commits]);
-    const after = JSON.stringify([versions, commits]);
+    const wanted = archiveOf(bundle.slug, pinned.releases, repoInfo.prefix);
+    if (!wanted) {
+      console.warn(
+        `Warning: ${bundle.slug} n'a pas de zip ${bundle.slug}-X.Y.Z.zip avec empreinte sur sa dernière release ; archive existante conservée.`
+      );
+    }
+    const archive = pinArchive(bundle, wanted);
+    if (archive.conflict) {
+      archiveConflicts.push({ slug: bundle.slug, ...archive.conflict });
+    }
+
+    const before = JSON.stringify([bundle.versions, bundle.commits, bundle.version, bundle.archive, bundle.sha256]);
+    const after = JSON.stringify([versions, commits, archive.entry.version, archive.entry.archive, archive.entry.sha256]);
     if (before !== after) {
       console.log(`${bundle.slug}: ${JSON.stringify(bundle.versions)} -> ${JSON.stringify(versions)}`);
       bundle.versions = versions;
       bundle.commits = commits;
+      if (archive.entry.archive) {
+        bundle.version = archive.entry.version;
+        bundle.archive = archive.entry.archive;
+        bundle.sha256 = archive.entry.sha256;
+      }
       changed = true;
     }
   }
@@ -294,6 +350,18 @@ async function main() {
       );
     }
     console.error(`${conflicts.length} tag(s) épinglé(s) ont changé de commit ; registry.json n'a pas été modifié.`);
+    process.exit(1);
+  }
+
+  if (archiveConflicts.length > 0) {
+    // Le zip d'une version déjà publiée a changé : même gravité qu'un tag déplacé, rien n'est écrit.
+    for (const c of archiveConflicts) {
+      console.error(
+        `::error::${c.slug} ${c.version}: le zip de la release a maintenant l'empreinte ${c.actual} alors que le registry épingle ${c.pinned}. ` +
+          "L'asset a été remplacé : vérifier le dépôt du bundle avant toute modification de registry.json."
+      );
+    }
+    console.error(`${archiveConflicts.length} archive(s) épinglée(s) ont changé ; registry.json n'a pas été modifié.`);
     process.exit(1);
   }
 
@@ -312,7 +380,7 @@ async function main() {
   }
 }
 
-module.exports = { parseRepo, pinCommits, sortedCommits, versionsByChannel, matchesChannel, fetchTagCommits };
+module.exports = { parseRepo, archiveOf, pinArchive, pinCommits, sortedCommits, versionsByChannel, matchesChannel, fetchTagCommits };
 
 if (require.main === module) {
   main().catch((err) => {
